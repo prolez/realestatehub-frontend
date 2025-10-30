@@ -1,0 +1,20 @@
+.acr-footer {
+  border-top: 1px solid rgba(0,0,0,.1);
+  padding: 40px 0 0;
+}
+
+.footer-container {
+  padding: 0 55px;
+}
+
+.footer-bottom {
+  background-color: #363636;
+}
+
+.footer-bottom p, .footer-bottom a, .footer-bottom a {
+  color:white;
+}
+
+.footer-bottom .atc {
+  align-self: center;
+}

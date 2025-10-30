@@ -1,0 +1,21 @@
+/* Suppression des flèches pour les inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.mortgage-price {
+  color: #519fff;
+  font-weight: 600;
+  font-size: 18px;
+
+}
+.mortgage-price span {
+  font-size: 13px;
+  color: #848486;
+  font-weight: 400;
+}

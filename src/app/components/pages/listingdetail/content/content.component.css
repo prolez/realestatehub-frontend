@@ -1,0 +1,84 @@
+.accordion table {
+  margin: 0;
+}
+
+.accordion table tr {
+  border-bottom: 1px solid rgba(0,0,0,.1);
+}
+
+.accordion table tr:last-child {
+  border-bottom: 0;
+}
+
+.accordion table th {
+  background-color: unset;
+  border-top: none;
+}
+
+.accordion table td {
+  border: none;
+}
+
+.listing-content {
+  text-align: justify;
+}
+
+.modal-title-bg {
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  -webkit-align-items: center;
+  justify-content: center;
+  -webkit-justify-content: center;
+  background-size: cover;
+  background-position: top left;
+}
+
+.agent-contact-details li {
+  position: relative;
+  margin-left: 35px;
+  word-break: break-all;
+}
+
+.agent-contact-details li i {
+  font-size: 18px;
+  position: relative;
+  top: 5px;
+  left: -35px;
+  position: absolute;
+}
+
+.acr-listing-section {
+  margin-bottom: 10px;
+}
+
+.badge-detail {
+  cursor: pointer;
+  background-color: #01BBBC;
+  font-size: 11px;
+}
+
+.badge-detail:hover {
+  background-color: #00a0a1;
+}
+
+.badge-status {
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.container {
+  height: 100%;
+}
+
+.acr-listing-details .acr-listing-controls {
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .container {
+    height: 85%;
+  }
+}
+

@@ -1,0 +1,5 @@
+.nsc-container img {
+  height: 80px;
+  filter: brightness(0);
+  margin: 0 auto;
+}

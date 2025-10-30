@@ -1,0 +1,50 @@
+.media {
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #333;
+}
+
+.media:hover .listing-title {
+  color: #01BBBC;
+}
+
+.media img {
+  width: 240px;
+  border-radius: 8px 0px 0px 8px;
+  position: absolute;
+  height: 150px;
+}
+
+.media .media-content {
+  min-height: 150px;
+  width: 100%;
+  margin-left: 260px;
+}
+
+.media .listing-title {
+  transition: 0.3s;
+}
+
+.media h5 {
+  margin-bottom: 10px;
+}
+
+.favorites {
+  font-size: 25px;
+  color: #01BBBC;
+}
+
+.favorites:hover {
+  color: #101737;
+}
+
+@media (max-width: 575px) {
+  .media img {
+    width: 120px;
+  }
+
+  .media .media-content {
+    margin-left: 130px;
+  }
+}

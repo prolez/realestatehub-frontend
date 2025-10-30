@@ -1,0 +1,22 @@
+<!-- Listings Start -->
+<div class="section section-padding listings">
+    <div class="container">
+        <div class="section-title-wrap section-header flex-header">
+          <div class="section-title-text">
+              <h2 class="title">Les programmes neufs</h2>
+          </div>
+          <div class="acr-arrows primary-arrows">
+            <i class="slider-prev fas fa-arrow-left slick-arrow"></i>
+            <i class="slider-next fas fa-arrow-right slick-arrow"></i>
+          </div>
+        </div>
+        <ngx-slick-carousel #slickModal="slick-carousel" [config]="settings" class="listings-slider">
+          <div ngxSlickItem *ngFor="let program of programs">
+            <app-listing
+              [item]="program"
+            ></app-listing>
+          </div>
+        </ngx-slick-carousel>
+    </div>
+</div>
+<!-- Listings End -->

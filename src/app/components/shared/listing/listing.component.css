@@ -1,0 +1,10 @@
+.listing-body .address,
+.listing-body .date {
+  font-style: italic;
+  margin-top: 8px;
+}
+
+.address i {
+  font-size: 20px;
+  margin-right: 5 px;
+}

@@ -1,0 +1,20 @@
+<!-- Clients Start -->
+<div class="section light-bg">
+  <div class="container">
+    <div class="section-title-wrap section-header">
+      <h2 class="title">Nos partenaires</h2>
+    </div>
+    <div class="nsc-container">
+      <!-- <p class="text-center">
+        Parce que vous conseiller et vous accompagner demande une offre large et de qualité, nous vous présentons les
+        partenaires immobilliers avec lesquels nous avons choisi de travailler.
+      </p> -->
+      <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="settings" class="clients-slider">
+          <div ngxSlickItem class="acr-client-item text-center" *ngFor="let item of clients">
+              <img [src]="item.src" [alt]="item.alt">
+          </div>
+      </ngx-slick-carousel>
+    </div>
+  </div>
+</div>
+<!-- Clients End -->

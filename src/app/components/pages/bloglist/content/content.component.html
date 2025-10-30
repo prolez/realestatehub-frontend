@@ -1,0 +1,51 @@
+<!-- Blog Posts Start -->
+<div class="section posts">
+    <div class="container">
+        <div class="row">
+            <!-- Posts Start -->
+            <div class="col-lg-8">
+                <!-- Post Start -->
+                <article class="post" *ngFor="let item of articles | paginate: { itemsPerPage: 4, currentPage: page }">
+                    <div class="post-thumbnail">
+                        <a routerLink="/article/{{item.title_slug}}/{{item.id}}"><img [src]="endpointsService.createUrlImage(item.image)"
+                                [alt]="item.title"></a>
+                    </div>
+                    <div class="post-body">
+                        <h5 class="post-title"> <a routerLink="/article/{{item.title_slug}}/{{item.id}}">{{item.title}}</a>
+                        </h5>
+                        <p class="post-text">
+                            {{item.preview}}
+                        </p>
+                        <div class="post-controls">
+                            <a routerLink="/article/{{item.title_slug}}/{{item.id}}" class="btn-custom secondary btn-sm">Lire l'article</a>
+                            <!-- <div class="post-comment-authors" *ngIf="item.totalcomment">
+                                <span>Comments by: </span>
+                                <div class="post-comment-authors-img">
+                                    <a routerLink="/" *ngFor="let item of item.usercomment"> <img
+                                            [src]="item.img" alt="comment author"> </a>
+                                    <a routerLink="/"> +{{item.totalcomment}} </a>
+                                </div>
+                            </div>
+                            <div class="post-comment-authors" *ngIf="!item.totalcomment">
+                                <span>0 Comments</span>
+                            </div> -->
+                        </div>
+                    </div>
+                </article>
+                <!-- Post End -->
+                <!-- Pagination Start -->
+                <div class="pagination">
+                    <pagination-controls (pageChange)="changePage($event)" responsive="true" previousLabel="Précédent" nextLabel="Suivant"></pagination-controls>
+                </div>
+                <!-- Pagination End -->
+            </div>
+            <!-- Posts End -->
+            <!-- Sidebar Start -->
+            <div class="col-lg-4">
+                <app-blogsidebar></app-blogsidebar>
+            </div>
+            <!-- Sidebar End -->
+        </div>
+    </div>
+</div>
+<!-- Blog Posts End -->

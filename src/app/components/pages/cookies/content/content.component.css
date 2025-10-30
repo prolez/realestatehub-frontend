@@ -1,0 +1,10 @@
+h4 {
+  text-align: center;
+}
+
+p a {
+  color: #519fff !important;
+  text-decoration: none !important;
+  transition: 0.3s !important;
+  cursor: pointer;
+}

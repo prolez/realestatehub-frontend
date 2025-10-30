@@ -1,0 +1,28 @@
+<h5>Simulateur d'emprunt</h5>
+<form [formGroup]="mortgageForm" (ngSubmit)="onMortgageFormSubmit(mortgageForm)">
+  <div class="form-group">
+    <input type="number" class="form-control" placeholder="Coût du projet" formControlName="principalAmount"
+        value="">
+  </div>
+  <div class="form-group">
+    <input type="number" class="form-control" placeholder="Apport" formControlName="downPayment"
+        value="">
+  </div>
+  <div class="d-flex flex-column w-100">
+    <label>Taux d'intérêt</label>
+    <mat-slider thumbLabel class="forced-thumb w-100 mb-4 mt-4 ml-3" min="0" max="6" step="0.1" [(ngModel)]="interestRate" [ngModelOptions]="{standalone: true}" [displayWith]="formatLabelRate"></mat-slider>
+  </div>
+  <div class="d-flex flex-column w-100">
+    <label>Taux d'intérêt</label>
+    <mat-slider thumbLabel class="forced-thumb w-100 mb-4 mt-4 ml-3" min="0" max="25" step="1" [(ngModel)]="period" [ngModelOptions]="{standalone: true}" [displayWith]="formatLabelPeriod"></mat-slider>
+  </div>
+  <div class="text-center">
+      <button *ngIf="monthlyPayment === '0'" type="submit" class="btn-custom btn-block">Calculer l'emprunt</button>
+      <div *ngIf="monthlyPayment !== '0'" class="d-flex align-items-center justify-content-around">
+        <span class="mortgage-price">{{monthlyPayment | number:'1.2-2'}} € <span>/mois</span></span>
+        <button *ngIf="monthlyPayment !== '0'" type="submit" class="btn-custom btn-custom-fa">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+      </div>
+  </div>
+</form>

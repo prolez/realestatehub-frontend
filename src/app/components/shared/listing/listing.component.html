@@ -1,0 +1,67 @@
+<div class="listing">
+  <div class="listing-thumbnail">
+      <a routerLink="/les-programmes/{{item.location.city_slug}}-{{item.location.zipcode}}/{{item.title_slug}}/{{item.id}}"><img [src]="bg" [alt]="item.title"></a>
+      <div class="listing-badges">
+          <span class="listing-badge featured"><i class="fas fa-star"></i></span>
+          <span class="listing-badge sale">Programme Neuf</span>
+          <!-- <span class="listing-badge pending" *ngIf="item.pending">Pending</span>
+          <span class="listing-badge rent" *ngIf="item.rental">Rental</span> -->
+      </div>
+      <div class="listing-controls">
+          <a (click)="addToFavorites()" class="favorite"><i class="fa-heart" [ngClass]="appService.isProgramNotInFavorites(item.id) ? 'far' : 'fa'"></i></a>
+      </div>
+  </div>
+  <div class="listing-body">
+      <!-- <div class="listing-author" *ngFor="let author of getAuthor(item.author)">
+          <img [src]="author.img" [alt]="author.name">
+          <div class="listing-author-body">
+              <p> <a routerLink="/agent-details/{{author.id}}">{{author.name}}</a> </p>
+              <span class="listing-date">{{item.postdate}}</span>
+          </div>
+          <div class="dropdown options-dropdown" ngbDropdown>
+              <a href="javascript:void(0)" ngbDropdownToggle><i class="fas fa-ellipsis-v"></i></a>
+              <div ngbDropdownMenu class="dropdown-menu dropdown-menu-right">
+                  <ul>
+                      <li> <a href="tel:{{author.phoneno}}"> <i class="fas fa-phone"></i> Call Agent</a> </li>
+                      <li> <a href="mailto:{{author.emailid}}"> <i class="fas fa-envelope"></i> Send Message</a> </li>
+                      <li> <a routerLink="/listing-details/{{item.id}}"> <i class="fas fa-bookmark"></i> Book Tour</a> </li>
+                  </ul>
+              </div>
+          </div>
+      </div> -->
+      <h3 class="listing-title"> <a routerLink="/les-programmes/{{item.location.city_slug}}-{{item.location.zipcode}}/{{item.title_slug}}/{{item.id}}" [title]="item.title">{{item.title}}</a> </h3>
+      <p class="d-flex flex-row address">
+          <i class="fas fa-map-marker-alt text-muted"></i>
+          <span><b>{{item.location.city}}</b> {{item.location.zipcode}}</span>
+      </p>
+      <span class="d-flex justify-content-between">
+        <span>à partir de</span> <b>{{item.properties?.length}} logements disponibles</b>
+      </span>
+      <span class="listing-price">{{item.pricefrom | number:'1.0-0'}} €</span>
+      <!-- <p class="listing-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+      <div class="acr-listing-icons">
+          <div class="acr-listing-icon" placement="top" ngbTooltip="Beds">
+              <i class="flaticon-bedroom"></i>
+              <span class="acr-listing-icon-value">3</span>
+          </div>
+          <div class="acr-listing-icon" placement="top" ngbTooltip="Bathrooms">
+              <i class="flaticon-bathroom"></i>
+              <span class="acr-listing-icon-value">2</span>
+          </div>
+          <div class="acr-listing-icon" placement="top" ngbTooltip="Square Feet">
+              <i class="flaticon-ruler"></i>
+              <span class="acr-listing-icon-value">123</span>
+          </div>
+      </div> -->
+      <div class="listing-gallery-wrapper">
+        <p fxLayout="row" class="date mb-0">
+            <i class="fas fa-calendar-alt text-muted"></i>
+            <!-- <span class="mx-2">{{item.created_on | date:"dd MMMM, yyyy" }}</span> -->
+            <span class="mx-2">
+              Liv. {{item.delivery_trimester}} <sup>{{ item.delivery_trimester == 1 ? 'er' : 'ème' }}</sup> trimestre {{item.delivery_year}}
+            </span>
+        </p>
+        <a routerLink="/les-programmes/{{item.location.city_slug}}-{{item.location.zipcode}}/{{item.title_slug}}/{{item.id}}" class="btn-custom btn-sm secondary">Détails</a>
+      </div>
+  </div>
+</div>

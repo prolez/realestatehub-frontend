@@ -1,0 +1,31 @@
+<form [formGroup]="form">
+  <mat-form-field [ngClass]="{'variant': variant}">
+    <mat-chip-list #chipList aria-label="Locality selection">
+      <mat-chip
+        *ngFor="let zipCode of zipCodes"
+        [selectable]="selectable"
+        [removable]="removable"
+        (removed)="remove(zipCode)"
+      >
+        {{ displayFn(zipCode, false) }}
+        <i matChipRemove *ngIf="removable" class="fas fa-times-circle"></i>
+      </mat-chip>
+      <input
+        *ngIf="zipCodes.length < 5"
+        #localityInput
+        formControlName="zipCodes"
+        [matAutocomplete]="auto"
+        [matChipInputFor]="chipList">
+    </mat-chip-list>
+    <mat-autocomplete #auto="matAutocomplete" autoActiveFirstOption (optionSelected)="selected($event)">
+      <mat-option *ngIf="isLoading" class="is-loading">...</mat-option>
+      <ng-container *ngIf="!isLoading">
+        <mat-optgroup *ngFor="let group of zipCodeGroups" [label]="group.name">
+          <mat-option *ngFor="let code of group.zipCodes" [value]="code">
+          {{ displayFn(code, true) }}
+          </mat-option>
+        </mat-optgroup>
+      </ng-container>
+    </mat-autocomplete>
+  </mat-form-field>
+</form>

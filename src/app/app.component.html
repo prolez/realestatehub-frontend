@@ -1,0 +1,5 @@
+<div id="app">
+  <app-preloader></app-preloader>
+  <router-outlet (activate)="onActivate($event)"></router-outlet>
+  <ng-progress [spinner]="false" [meteor]="false" color="#01BBBC"></ng-progress>
+</div>

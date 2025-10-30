@@ -1,0 +1,40 @@
+<div class="acr-cs-container">
+    <div class="acr-cs-content">
+        <div class="acr-cs-content-head">
+            <div class="acr-cs-logo">
+                <a routerLink="/"><img src="assets/img/logo.png" alt="logo"></a>
+            </div>
+        </div>
+        <div class="acr-cs-content-body">
+            <div class="acr-cs-text">
+                <div class="acr-dots-wrapper">
+                    <div class="acr-dots"></div>
+                </div>
+                <h1 class="title">Nous arrivons <span class="custom-primary">très bientôt</span> </h1>
+                <p class="subtitle">Nous travaillons dur pour vous offrir la meilleure expérience!</p>
+            </div>
+            <div class="acr-cs-newsletter">
+              <form [formGroup]="formData" (ngSubmit)="postMessage(formData.value)">
+                  <input type="email" class="form-control" placeholder="Adresse email" name="email" formControlName="email" value="">
+                  <button type="submit" class="btn-custom secondary" name="button" [disabled]="!formData.valid">Souscrire</button>
+                </form>
+                <span>*Nous vous informerons dès que le site évoluera.</span>
+            </div>
+        </div>
+        <div class="acr-cs-content-footer">
+            <p> Copyright &copy; 2021 <a routerLink="/">votre_compagnie</a> All Rights Reserved. </p>
+            <ul class="social-media">
+                <li> <a routerLink="/"> <i class="fab fa-facebook-f"></i> </a> </li>
+                <li> <a routerLink="/"> <i class="fab fa-instagram"></i> </a> </li>
+                <li> <a routerLink="/"> <i class="fab fa-twitter"></i> </a> </li>
+                <li> <a routerLink="/"> <i class="fab fa-linkedin-in"></i> </a> </li>
+            </ul>
+        </div>
+    </div>
+    <div class="acr-cs-bg">
+        <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="settings" class="acr-cs-bg-slider">
+            <div ngxSlickItem class="acr-cs-bg-item bg-cover bg-center" *ngFor="let item of images"
+                style="background-image: url('{{item.img}}')"></div>
+        </ngx-slick-carousel>
+    </div>
+</div>

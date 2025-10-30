@@ -1,0 +1,16 @@
+.favorites {
+  font-size: 25px;
+  vertical-align: bottom;
+  color: #101737;
+}
+
+.favorites:hover {
+  color: #519fff;
+}
+
+.badge {
+  top: -12px;
+  right: 8px;
+  padding: 3px 6px;
+  border-radius: 50%;
+}

@@ -1,0 +1,39 @@
+<div class="section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-12">
+        <div
+          class="media-container"
+          *ngIf="programs?.length > 0"
+        >
+          <a class="media mt-1" *ngFor="let item of programs" routerLink="/les-programmes/{{item.location.city_slug}}-{{item.location.zipcode}}/{{item.title_slug}}/{{item.id}}">
+            <img [alt]="item.title" [src]="endpointsService.createUrlImageThumbnail(item.images[0].directus_files_id, 470, 300)" />
+            <div class="media-content p-2 d-flex flex-column justify-content-between">
+              <div class="d-flex">
+                <h5 class="listing-title">{{ item.title }}</h5>
+              </div>
+              <div class="d-flex justify-content-between">
+                <div class="d-flex flex-column">
+                  <span class="listing-loc"><b>{{ item.location.city +  ' (' + item.location.department.code + ')' }}</b></span>
+                  <span class="listing-price">à partir de <b>{{item.pricefrom | number:'1.0-0'}} €</b></span>
+                </div>
+                <a class="align-self-end" click-stop-propagation (click)="removeToFavorites(item.id);false">
+                  <i class="favorites fa-heart" [ngClass]="appService.isProgramNotInFavorites(item.id) ? 'far' : 'fa'"></i>
+                </a>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div
+          class="acr-empty-section"
+          *ngIf="!programs?.length"
+        >
+          <i class="flaticon-home"></i>
+          <h3>Vous n’avez pas encore d’annonce sauvegardée
+          </h3>
+          <a routerLink="/les-programmes" class="btn-custom">Faire une nouvelle recherche</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

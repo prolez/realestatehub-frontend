@@ -1,0 +1,271 @@
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">{{item.title}}</h4>
+    <div class="close-btn close-dark" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+  <div class="modal-body">
+    <app-contactform
+      [program]="item"
+      (messageSent)="modal.dismiss('Message sent')"
+    ></app-contactform>
+  </div>
+  <!-- <div class="modal-footer">
+    <button type="button" class="btn btn-light" (click)="modal.close('Close click')">Close</button>
+  </div> -->
+</ng-template>
+<div *ngIf="item">
+    <div class="header-1 header-absolute"></div>
+    <div class="subheader subheader-2 bg-cover bg-center dark-overlay"
+        style="background-image: url('{{endpointsService.createUrlImage(item.images[0].directus_files_id)}}')">
+        <div class="container d-flex flex-column justify-content-between">
+          <div><!-- TODO --></div>
+          <div class="subheader-inner">
+            <span class="listing-badge sale">Programme Neuf</span>
+            <!-- <span class="listing-badge pending">PTZ</span>
+            <span class="listing-badge rent">Pinel B1</span> -->
+            <h1 class="text-white">{{item.title}}</h1>
+            <!-- <span class="listing-address"> <i class="fas fa-map-marker-alt"></i> {{ item.location.city +  ' (' + item.location.zipcode.substr(0, 2) + ')' }} </span> -->
+          </div>
+          <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a routerLink="/"> <i class="fas fa-home"></i> </a></li>
+                <li class="breadcrumb-item">
+                  <a href="" [routerLink]="'/les-programmes'">{{ "Île-de-France" }}</a>
+                </li>
+                <li class="breadcrumb-item">
+                  <a href="" [routerLink]="'/les-programmes/' + department_slug">{{ item.location.department.name + " (" + item.location.department.code + ")" }}</a>
+                </li>
+                <li class="breadcrumb-item">
+                  <a href="" [routerLink]="'/les-programmes/' + item.location.city_slug + '-' + item.location.zipcode">{{ item.location.city + " (" + item.location.zipcode + ")" }}</a>
+                </li>
+              </ol>
+          </nav>
+        </div>
+    </div>
+    <div class="acr-listing-details flex-row-reverse">
+      <div class="acr-listing-section mb-0">
+          <div class="acr-listing-controls">
+              <a (click)="addToFavorites()" class="acr-listing-control">
+                  <i class="fa-heart" [ngClass]="appService.isProgramNotInFavorites(item.id) ? 'far' : 'fa'"></i>
+              </a>
+              <a (click)="openContactModal(content)" class="acr-schedule-tour acr-listing-control">
+                  <i class="flaticon-event"></i>
+                  <span>Prendre rendez-vous</span>
+              </a>
+          </div>
+      </div>
+  </div>
+    <div class="section listing-wrapper">
+        <div class="container">
+            <div class="row">
+                <!-- Listings Start -->
+                <div class="col-lg-8">
+                    <div class="listing-thumbnail">
+                        <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="settings" class="listing-thumbnail-slider-main">
+                            <a ngxSlickItem class="slider-thumbnail-item gallery-thumb" *ngFor="let image of item.images">
+                                <img [src]="endpointsService.createUrlImageThumbnail(image.directus_files_id, 800, 480)" [alt]="item.title">
+                                <!-- <img [src]="endpointsService.createUrlImage(image.directus_files_id)" [alt]="item.title"> -->
+                            </a>
+                        </ngx-slick-carousel>
+                        <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="settingsThumb" class="listing-thumbnail-slider-nav">
+                            <div ngxSlickItem class="slider-thumbnail-item" *ngFor="let image of item.images">
+                                <img [src]="endpointsService.createUrlImageThumbnail(image.directus_files_id, 800, 480)" [alt]="item.title">
+                                <!-- <img [src]="endpointsService.createUrlImage(image.directus_files_id)" [alt]="item.title"> -->
+                            </div>
+                        </ngx-slick-carousel>
+                    </div>
+                    <!-- Content Start -->
+                    <div class="listing-content" [innerHtml]="item.description"></div>
+                    <!-- Content End -->
+                    <!-- Price Range In the area Start -->
+                    <!-- <div class="section">
+                        <div class="acr-area-price">
+                            <span [style.left.%]="(200000 * 100) / 1280000 - 15">{{200000 |
+                                number:'1.0-0'}}$</span>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar"
+                                    [style.width.%]="(200000 * 100) / 1280000"></div>
+
+                            </div>
+                            <div class="acr-area-price-wrapper">
+                                <div class="acr-area-price-min">
+                                    <h5>562,000$</h5>
+                                    <span>Lowest</span>
+                                </div>
+                                <h5>Price range in the area</h5>
+                                <div class="acr-area-price-max">
+                                    <h5>1,280,000$</h5>
+                                    <span>Highest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <!-- Price Range In the area End -->
+                    <!-- <div class="section section-padding pt-0 acr-listing-features">
+                        <h4>Features</h4>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="listing-feature-wrapper">
+                                    <div class="listing-feature" *ngFor="let feature of item.features">
+                                        <i [class]="feature.icon"></i>
+                                        <h6 class="listing-feature-label">{{feature.label}}</h6>
+                                        <span class="listing-feature-value">{{feature.value}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <!-- <div class="section pt-0 acr-listing-nearby">
+                        <h4>What's Nearby</h4>
+                        <div class="listing-nearby-item" *ngFor="let near of item.nearby">
+                            <h6 [class]="near.parentcls">
+                                <i [class]="near.icon"></i>{{near.name}}
+                            </h6>
+                            <ul>
+                                <li *ngFor="let list of near.list">
+                                    <span><b>{{list.title}}</b> <span>({{list.radius}})</span> </span>
+                                    <ul>
+                                        <ngb-rating [max]="5" [(rate)]="list.rating" [readonly]="true">
+                                            <ng-template let-fill="fill" let-index="index">
+                                                <li [class.custom-warning]="fill === 100"><i class="fas fa-star fa-xs"></i></li>
+                                            </ng-template>
+                                        </ngb-rating>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div> -->
+                    <!-- <div class="section pt-0">
+                        <h4>Property Video</h4>
+                        <p>
+                            {{item.video.text}}
+                        </p>
+                        <div class="embed-responsive embed-responsive-21by9">
+                            <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/Sz_1tkcU0Co"></iframe>
+                        </div>
+                    </div> -->
+                    <div class="section acr-listing-section pb-0">
+                      <h4 class="text-left">La Situation</h4>
+                      <app-map *ngIf="item && item.location"
+                          [from]="item.coordinates.coordinates"
+                      ></app-map>
+                    </div>
+                    <div class="section acr-listing-history acr-listing-section pb-0" *ngIf="(propertiesGroup | keyvalue)?.length">
+                        <h4 class="text-left">Les logements</h4>
+                        <ngb-accordion [closeOthers]="true" activeIds="static-0" class="accordion with-gap" id="faqAccordions1">
+                            <ngb-panel id="static-{{i}}" *ngFor="let propertyGroup of propertiesGroup | keyvalue; let i = index;">
+                                <ng-template ngbPanelTitle>
+                                  <div class="d-flex flex-row justify-content-between">
+                                    <div class="fw-500">{{ propertyGroup.key }} pièces jusqu'à {{ extractMaxSquare(propertyGroup.value) }} m²</div>
+                                    <div class="text-muted d-none d-sm-block pr-3">
+                                        {{propertyGroup.value.length < 6 ? 'Plus que ' : ''}}{{ propertyGroup.value.length }} {{ propertyGroup.value.length == 1 ? 'lot disponible' : 'lots disponibles' }}
+                                    </div>
+                                  </div>
+                                </ng-template>
+                                <ng-template ngbPanelContent>
+                                  <table class="table">
+                                    <thead>
+                                      <tr>
+                                        <th scope="col" *ngIf="!columnToMask.includes('title')">N°</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col" class="text-center">Surface</th>
+                                        <th scope="col" class="text-center" *ngIf="!columnToMask.includes('floor')">Étage</th>
+                                        <th scope="col" class="text-center">Dispo.</th>
+                                        <th scope="col" class="text-center" *ngIf="!columnToMask.includes('price')">Prix</th>
+                                        <th scope="col" class="text-right"></th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr *ngFor="let property of propertyGroup.value">
+                                        <td *ngIf="!columnToMask.includes('title')">{{ property.title }}</td>
+                                        <td><b>{{ property.type }}</b></td>
+                                        <td class="text-center">{{ property.living_area }} m²</td>
+                                        <td class="text-center" *ngIf="!columnToMask.includes('floor')">{{ property.floor == 0 ? 'RDC' : property.floor }}<sup *ngIf="property.floor > 0">{{ property.floor == 1 ? 'er' : 'ème' }}</sup></td>
+                                        <td class="text-center"><span class="badge badge-secondary badge-status" [ngStyle]="{'background-color': getAvailabilityColor(property)}">{{ property.property_status === "1" ? 'Disponible' : 'Optionné' }}</span></td>
+                                        <td class="text-center text-nowrap" *ngIf="!columnToMask.includes('price')"><b>{{ property.price | number:'1.0-0' }} €</b></td>
+                                        <td class="text-right"><a class="badge badge-primary badge-detail" (click)="openContactModal(content)"><b>Détail</b></a></td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </ng-template>
+                            </ngb-panel>
+                        </ngb-accordion>
+                    </div>
+                    <!-- Similar Start -->
+                    <app-similarlisting *ngIf="item && item.location"
+                      [listing]="item"
+                    ></app-similarlisting>
+                    <!-- Similar End -->
+                </div>
+                <!-- Listings End -->
+                <!-- Sidebar Start -->
+                <div class="col-lg-4">
+                    <div class="sidebar sticky-sidebar">
+                        <div class="sidebar-widget sidebar-widget-agent">
+                            <h5>{{item.title}} - {{ item.location.city + ' (' + item.location.zipcode + ')'}}</h5>
+                            <div class="plan featured m-b-0-xs-max" style="transform: none">
+                              <div class="plan-features">
+                                <ul class="agent-contact-details">
+                                  <li>
+                                    <i class="fas fa-calendar-alt text-muted"></i>
+                                    <span>Livraison</span><br>
+                                    <strong>{{item.delivery_trimester}} <sup>{{ item.delivery_trimester == 1 ? 'er' : 'ème' }}</sup> trimestre {{item.delivery_year}}</strong>
+                                  </li>
+                                  <li *ngIf="item.taxations.length > 0">
+                                    <i class="fas fa-file-invoice text-muted"></i>
+                                    <span>Dispositif fiscal</span><br>
+                                    <strong>{{ getTaxations(item) }}</strong>
+                                  </li>
+                                  <hr />
+                                  <li>
+                                    <i class="fas fa-phone text-muted"></i>
+                                    <span>Besoin d'info ?</span><br>
+                                    <strong><a href="tel:0606060606">06 06 06 06 06</a></strong>
+                                  </li>
+                                </ul>
+                                <!-- <div class="d-flex justify-content-between">
+                                  <a
+                                    class="btn-custom-2 grey"
+                                    ><span
+                                      >Être rappelé</span
+                                    ></a
+                                  >
+                                  <a
+                                    routerLink="/contact"
+                                    class="btn-custom secondary"
+                                    ><span
+                                      >Besoin d'info ?</span
+                                    ></a
+                                  >
+                                </div> -->
+                              </div>
+                            </div>
+                        </div>
+                        <!-- <div class="sidebar-widget">
+                            <h5>Recent Listings</h5>
+                            <div class="listing listing-list" *ngFor="let items of listing | slice:0:4">
+                                <div class="listing-thumbnail">
+                                    <a routerLink="/listing-details-v1/{{items.id}}"><img [src]="items.gridimg"
+                                            [alt]="items.title"></a>
+                                </div>
+                                <div class="listing-body">
+                                    <h6 class="listing-title"> <a routerLink="/listing-details-v1/{{items.id}}"
+                                            [title]="items.title">{{items.title}}</a> </h6>
+                                    <span class="listing-price">{{items.price / items.emitime | number:'1.2-2'}}$
+                                        <span>/month</span> </span>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="sidebar-widget">
+                          <app-mortgage-calculator></app-mortgage-calculator>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sidebar End -->
+            </div>
+        </div>
+    </div>
+</div>

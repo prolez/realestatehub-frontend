@@ -1,0 +1,8 @@
+<a class="mr-4" routerLink="/favoris"
+  ><i class="favorites far fa-heart"></i>
+  <span
+    [ngClass]="appService.Data.favorites.length > 0 ? 'visible' : 'invisible'"
+    class="badge badge-danger"
+    >{{ appService.Data.favorites.length }}</span
+  >
+</a>

@@ -1,0 +1,67 @@
+.mat-form-field {
+  width: 100%;
+}
+
+.mat-form-field {
+  border-radius: 8px;
+  border: none;
+  background-color: #fff;
+  border-color: #e5e1dc;
+  padding-left: 10px;
+  box-shadow: 0 2px 9px 0px rgb(34 12 43 / 10%);
+}
+
+.mat-autocomplete-panel {
+  font-family: 'Poppins';
+}
+
+.form-control:focus {
+  border: none;
+}
+
+.form-control {
+  padding: 4px 10px;
+  border: none;
+  width: 100%;
+  color: #6e6e6e;
+  border-color: #e5e1dc;
+  background-color: #fff;
+  letter-spacing: 0.1px;
+  font-size: 14px;
+}
+
+.mat-chip.mat-standard-chip {
+  background-color: #e0e0e0;
+  color: rgba(0, 0, 0, 0.87);
+  transition: 0.3s;
+  font-family: 'Poppins';
+  border-radius: 8px !important;
+  white-space: nowrap;
+}
+
+.mat-chip.mat-standard-chip:hover {
+  background-color: #C6C6C6;
+}
+
+.mat-standard-chip .mat-chip-remove,
+.mat-standard-chip .mat-chip-trailing-icon {
+  cursor: pointer;
+  padding-top: 2px;
+  color: #929292;
+  transition: 0.3s;
+}
+
+.mat-standard-chip .mat-chip-remove:hover,
+.mat-standard-chip .mat-chip-trailing-icon:hover {
+  color: #656565;
+}
+
+.variant {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: none;
+}
+
+.variant:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+  transition: .3s;
+}

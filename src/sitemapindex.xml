@@ -1,0 +1,11 @@
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://www.prdev.fr/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://admin.prdev.fr/sitemap/les-programmes.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://admin.prdev.fr/sitemap/guides-et-conseils.xml</loc>
+  </sitemap>
+</sitemapindex>

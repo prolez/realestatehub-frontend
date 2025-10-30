@@ -1,0 +1,17 @@
+<!-- Browse By Location Start -->
+<div
+  class="section section-title-wrap section-padding bg-norepeat bg-bottom light-bg"
+  style="background-image: url('assets/img/misc/bldg.png')"
+>
+  <div class="container">
+    <div class="section-title-wrap section-header">
+      <h2 class="title">Les programmes par villes</h2>
+    </div>
+    <div class="row">
+      <div class="col-lg-3 col-sm-4 col-6" *ngFor="let item of locations">
+        <a routerLink="/les-programmes/{{ item.city_slug + '-' + item.zipcode }}" [title]="item.city">{{ item.city }} (<span class="custom-danger">{{ item.programs.length }}</span>)</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Browse By Location End -->

@@ -1,0 +1,40 @@
+.acr-listing-filter-wrapper .btn-custom-2 {
+  padding: 17px 16px;
+}
+
+.mat-chip {
+  background-color: #ffa80a;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.mat-chip .select2-selection {
+  height: 32px;
+}
+
+.sort{
+  padding-right: 0;
+}
+
+@media (max-width: 576px) {
+  .sort {
+    margin-top: 20px;
+    padding-left: 0;
+  }
+}
+
+.clear-dropdown {
+  font-size: 14px;
+  line-height: 28px;
+  color: #999;
+  cursor: pointer;
+}
+
+.clear-dropdown:hover {
+  text-decoration: underline;
+}
+
+.s-input {
+  height: 58px;
+}

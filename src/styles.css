@@ -1,0 +1,303 @@
+/* You can add global styles to this file, and also import other style files */
+@import "~@angular/cdk/overlay-prebuilt.css";
+/* @import "~@angular/material/prebuilt-themes/pink-bluegrey.css"; */
+@import "~leaflet/dist/leaflet.css";
+@import "~magnific-popup/dist/magnific-popup.css";
+.main-aside .aside-scroll {
+  height: 100vh;
+}
+.main-aside .aside-scroll > ul {
+  overflow-y: auto;
+  height: 100%;
+}
+app-menu {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.slick-slide {
+  margin: 0 15px;
+}
+button:focus,
+ngb-rating:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* Pagination */
+
+pagination-template .ngx-pagination {
+  margin-top: 20px;
+  justify-content: center;
+  margin-bottom: 0;
+  display: flex;
+  padding-left: 0;
+  list-style: none;
+  border-radius: 0.25rem;
+}
+pagination-template .ngx-pagination li {
+  margin: 0;
+  position: relative;
+}
+pagination-template .ngx-pagination li.pagination-next,
+pagination-template .ngx-pagination li.pagination-previous {
+  padding: 0;
+  display: block;
+}
+pagination-template .ngx-pagination li.pagination-next span,
+pagination-template .ngx-pagination li.pagination-previous span,
+pagination-template .ngx-pagination li a {
+  border-radius: 8px;
+  color: #848486;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 15px 21px !important;
+  margin: 0;
+  position: relative;
+  margin-left: 15px;
+  display: block;
+  line-height: 1.25;
+}
+pagination-template .ngx-pagination li.current {
+  border-radius: 8px;
+  color: #519fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: #f7f9fc;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 15px 20px !important;
+  margin: 0;
+  position: relative;
+  margin-left: 15px;
+  display: block;
+  line-height: 1.25;
+}
+pagination-template .ngx-pagination li.pagination-next::after,
+pagination-template .ngx-pagination li.pagination-next a:after,
+pagination-template .ngx-pagination li.pagination-previous a::before,
+pagination-template .ngx-pagination li.pagination-previous::before {
+  display: none !important;
+}
+pagination-template .ngx-pagination li.pagination-previous span {
+  margin-left: 0;
+}
+.custom-control-label::before {
+  background-color: #dee2e6;
+  border: none;
+}
+.comments-list .comment-item .andro_rating ngb-rating span {
+  position: relative;
+  top: 0;
+  font-size: 12px;
+}
+.leaflet-popup-content-wrapper {
+  padding: 0;
+}
+.leaflet-popup-content {
+  margin: 0;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  font-size: 16px;
+  border-radius: 0 8px 0 8px;
+  background-color: #101737;
+  color: #fff;
+  transition: 0.3s;
+  width: auto;
+  height: auto;
+  font-weight: 400;
+  padding: 5px;
+}
+.leaflet-container a.leaflet-popup-close-button:hover {
+  background-color: #519fff;
+  color: #fff;
+}
+.acr-listing-features .listing-feature-wrapper {
+  columns: 2;
+}
+.listing-nearby-item ul ngb-rating span {
+  margin-right: 0;
+}
+.listing-thumbnail .listing-thumbnail-slider-main,
+.listing-thumbnail .listing-thumbnail-slider-nav {
+  height: 100%;
+}
+.listing-thumbnail .listing-thumbnail-slider-main img,
+.listing-thumbnail .listing-thumbnail-slider-nav img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.listing-banner-inner .listing-badges {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+.listing-banner-inner .listing-badge {
+  position: relative;
+  top: 0px;
+  left: 0px;
+}
+@media (max-width: 576px) {
+  .acr-listing-features .listing-feature-wrapper {
+    columns: 1;
+  }
+}
+@media (min-width: 576px) {
+  .post.post-list .post-thumbnail {
+    width: 185px;
+  }
+  .post.post-list .post-thumbnail > a,
+  .post.post-list .post-thumbnail > a > img {
+    height: 188px;
+    object-fit: cover;
+  }
+  .post.post-list .post-body {
+    width: calc(100% - 185px);
+  }
+}
+.mat-autocomplete-panel:not([class*="mat-elevation-z"]) {
+  box-shadow: 0 2px 4px -1px rgb(0 0 0 / 20%), 0 4px 5px 0 rgb(0 0 0 / 14%),
+    0 1px 10px 0 rgb(0 0 0 / 12%);
+}
+.mat-autocomplete-panel {
+  background: #fff;
+  color: rgba(0, 0, 0, 0.87);
+}
+.mat-option.mat-active {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.87);
+}
+.mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled),
+.mat-option:focus:not(.mat-option-disabled),
+.mat-option:hover:not(.mat-option-disabled) {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.location-div-icon {
+  background-color: #519fff;
+  text-align: center;
+  color: white;
+  vertical-align: middle;
+  line-height: 20px;
+  width: 55px !important;
+  height: 20px !important;
+  white-space: nowrap;
+  border-radius: 5px;
+}
+
+.location-tooltip-info-container {
+  display: inline-block;
+  vertical-align: top;
+  padding: 0 0 0 5px;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  min-width: 200px;
+}
+
+.location-tooltip-info-container p {
+  padding: 0;
+  margin: 0;
+}
+
+.location-tooltip-info-container b {
+  font-size: 24px;
+}
+
+.location-div-icon:hover {
+  background-color: #ff5252;
+}
+
+/* Sliders */
+.forced-thumb .mat-slider-thumb-label {
+  transform: rotate(45deg) !important;
+  border-radius: 50% 50% 0 !important;
+  width: 43px;
+  height: 43px;
+  background-color: #01bbbc;
+  color: white;
+}
+
+.forced-thumb {
+  margin-left: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.forced-thumb .mat-slider-thumb {
+  transform: scale(0) !important;
+}
+
+.forced-thumb .mat-slider-thumb-label-text {
+  opacity: 1 !important;
+  font-size: 13px;
+}
+
+.forced-thumb.mat-slider-horizontal .mat-slider-thumb-label {
+  top: -55px !important;
+}
+
+.mat-slider-track-fill {
+  background-color: #01bbbc;
+}
+
+.mat-slider-track-background {
+  background-color: rgba(0, 0, 0, 0.26);
+}
+
+.btn-custom-fa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-custom-fa i {
+  margin: 0;
+}
+
+.mat-snack-bar-container {
+  color: white;
+  background: #30ca71;
+  box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12);
+}
+
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  color: #dfdfdf;
+}
+
+.maki-icon {
+  width: 18px;
+  margin-top: 10px;
+  margin-left: 1px;
+}
+
+.filter-white {
+  filter: brightness(0) invert(1);
+}
+
+.filter-green {
+  filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);
+}
+
+.marker-cluster {
+	border-radius: 10px;
+}
+
+.marker-cluster-small {
+	background-color: #fff;
+}
+
+.marker-cluster-small div {
+  background-color: #519fff;
+}
+
+.marker-cluster span {
+  color: white;
+  font-weight: bold;
+}

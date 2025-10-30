@@ -1,0 +1,54 @@
+.route-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #101737;
+  border-radius: 8px;
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
+
+.route-icon.active {
+  background-color: #01BBBC;
+}
+
+.locality {
+}
+
+.locality .mat-form-field {
+}
+
+.locality .mat-autocomplete-panel {
+  font-family: 'Poppins';
+}
+
+.locality .mat-form-field input {
+  /* margin-top: -12px; */
+}
+
+.locality .mat-chip.mat-standard-chip {
+  background-color: #e0e0e0;
+  color: rgba(0, 0, 0, 0.87);
+  transition: 0.3s;
+  font-family: 'Poppins';
+  border-radius: 8px !important;
+}
+
+.locality .mat-chip.mat-standard-chip:hover {
+  background-color: #C6C6C6;
+}
+
+.locality .mat-standard-chip .mat-chip-remove,
+.locality .mat-standard-chip .mat-chip-trailing-icon {
+  cursor: pointer;
+  padding-top: 2px;
+  color: #929292;
+  transition: 0.3s;
+}
+
+.locality .mat-standard-chip .mat-chip-remove:hover,
+.locality .mat-standard-chip .mat-chip-trailing-icon:hover {
+  color: #656565;
+}
